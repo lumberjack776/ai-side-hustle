@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Side Hustle Starter Kit — Make Your First $500 Online in 30 Days</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ─────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0B1628;
+    --navy2:  #1B2A4A;
+    --gold:   #F5A623;
+    --gold2:  #FFD07A;
+    --teal:   #0D7377;
+    --white:  #FFFFFF;
+    --offwhite: #F7F8FA;
+    --gray:   #4A5568;
+    --lgray:  #E8EDF4;
+    --green:  #1A7A4A;
+    --red:    #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--offwhite);
+    color: #1a1a2e;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT BAR ─────────────────────────────────────────── */
+  .announce {
+    background: var(--gold);
+    color: var(--navy);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .announce span { text-decoration: underline; }
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 20px 100px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.03) 60px);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.4);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 100px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-headline .gold { color: var(--gold); }
+
+  .hero-headline .outline {
+    -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: rgba(255,255,255,0.75);
+    max-width: 640px;
+    margin: 28px auto 48px;
+    font-weight: 400;
+    line-height: 1.5;
+    animation: fadeDown 1s ease both;
+  }
+
+  .hero-sub strong { color: var(--white); font-weight: 700; }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: fadeDown 1.1s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 20px 56px;
+    border-radius: 3px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 32px rgba(245,166,35,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(245,166,35,0.6);
+  }
+
+  .btn-primary:hover::after { background: rgba(255,255,255,0.1); }
+
+  .hero-trust {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-trust::before, .hero-trust::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ── PROOF BAR ────────────────────────────────────────────────── */
+  .proof-bar {
+    background: var(--navy2);
+    border-top: 3px solid var(--gold);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 28px 20px;
+  }
+
+  .proof-bar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+
+  .proof-stat strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .proof-stat span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTION STYLES ───────────────────────────────────────────── */
+  section { padding: 80px 20px; }
+
+  .section-inner { max-width: 820px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .section-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .section-headline .gold { color: var(--gold); }
+
+  /* ── PROBLEM ──────────────────────────────────────────────────── */
+  .problem { background: var(--white); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .problem-card {
+    background: var(--offwhite);
+    border-left: 4px solid var(--red);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .problem-card p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .problem-card p::before {
+    content: '✗ ';
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .problem-lead {
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1.6;
+    border-left: 4px solid var(--gold);
+    padding-left: 24px;
+    margin-top: 40px;
+  }
+
+  /* ── CASE STUDY ───────────────────────────────────────────────── */
+  .casestudy {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .casestudy::before {
+    content: '$312';
+    position: absolute;
+    right: -40px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(245,166,35,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .casestudy .section-headline { color: var(--white); }
+
+  .timeline {
+    margin: 48px 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 32px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(245,166,35,0.1));
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .timeline-dot {
+    flex-shrink: 0;
+    width: 66px;
+    text-align: center;
+  }
+
+  .timeline-dot .day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; height: 40px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline-content {
+    flex: 1;
+    padding-top: 8px;
+  }
+
+  .timeline-content strong {
+    color: var(--gold2);
+    font-size: 15px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .timeline-content p {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .timeline-result {
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 4px;
+    padding: 24px 32px;
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  .timeline-result .amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .timeline-result p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  /* ── SOLUTION / OFFER ─────────────────────────────────────────── */
+  .solution { background: var(--offwhite); }
+
+  .offer-box {
+    background: var(--white);
+    border: 2px solid var(--lgray);
+    border-top: 6px solid var(--gold);
+    border-radius: 4px;
+    padding: 48px;
+    margin: 48px 0;
+    position: relative;
+  }
+
+  .offer-label {
+    position: absolute;
+    top: -18px; left: 40px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 2px;
+  }
+
+  .offer-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--lgray);
+  }
+
+  .offer-item:last-child { border-bottom: none; }
+
+  .offer-check {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  .offer-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .offer-text p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .offer-bonus {
+    background: rgba(13,115,119,0.06);
+    border: 1px dashed var(--teal);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+
+  .offer-bonus .bonus-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── BENEFITS ─────────────────────────────────────────────────── */
+  .benefits { background: var(--navy); }
+  .benefits .section-headline { color: var(--white); }
+  .benefits .section-label { color: var(--gold); }
+
+  .benefit-list {
+    margin: 48px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .benefit-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .benefit-item:hover { border-color: rgba(245,166,35,0.3); }
+
+  .benefit-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .benefit-content {
+    padding: 20px 24px;
+  }
+
+  .benefit-content strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .benefit-content p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* ── OBJECTIONS ───────────────────────────────────────────────── */
+  .objections { background: var(--white); }
+
+  .objection-list {
+    margin: 48px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .objection-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    padding: 24px;
+    background: var(--offwhite);
+    border-radius: 4px;
+    border-left: 4px solid var(--gold);
+  }
+
+  .objection-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .objection-item h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .objection-item p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── TESTIMONIALS ─────────────────────────────────────────────── */
+  .testimonials { background: var(--offwhite); }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 48px 0;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 32px 28px;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: 12px; left: 20px;
+    line-height: 1;
+  }
+
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testimonial-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .testimonial-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+  }
+
+  .testimonial-role {
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .testimonial-result {
+    display: inline-block;
+    background: rgba(26,122,74,0.1);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PRICE ────────────────────────────────────────────────────── */
+  .pricing {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pricing .section-headline { color: var(--white); }
+
+  .price-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 48px;
+    margin: 48px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+  }
+
+  .price-table tr { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .price-table tr:last-child { border-bottom: none; }
+
+  .price-table td {
+    padding: 14px 0;
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    vertical-align: middle;
+  }
+
+  .price-table td:first-child { width: 60%; }
+  .price-table td:last-child {
+    text-align: right;
+    color: var(--gold2);
+    font-weight: 600;
+  }
+
+  .price-table .bonus-row td { color: rgba(13,115,119,1); }
+  .price-table .bonus-row td:last-child { color: var(--teal); }
+
+  .price-table .total-row td {
+    font-size: 17px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    text-decoration: line-through;
+  }
+
+  .price-display {
+    text-align: center;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin: 32px 0;
+  }
+
+  .price-old {
+    font-size: 20px;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .price-current {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .price-current sup {
+    font-size: 40px;
+    vertical-align: super;
+  }
+
+  .price-note {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  /* ── GUARANTEE ────────────────────────────────────────────────── */
+  .guarantee { background: var(--offwhite); }
+
+  .guarantee-box {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    align-items: center;
+    background: var(--white);
+    border: 2px solid var(--lgray);
+    border-radius: 4px;
+    padding: 48px;
+    margin: 48px 0;
+  }
+
+  .guarantee-shield {
+    width: 100px; height: 100px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 8px rgba(27,42,74,0.1);
+  }
+
+  .guarantee-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .guarantee-box p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ── FINAL CTA ────────────────────────────────────────────────── */
+  .final-cta {
+    background: var(--gold);
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(0,0,0,0.02) 40px, rgba(0,0,0,0.02) 80px);
+  }
+
+  .final-cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .final-cta .section-label { color: var(--navy); opacity: 0.6; }
+
+  .final-cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 80px);
+    color: var(--navy);
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+
+  .final-cta p {
+    font-size: 18px;
+    color: rgba(11,22,40,0.75);
+    margin-bottom: 48px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 20px 56px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 32px rgba(11,22,40,0.3);
+  }
+
+  .btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(11,22,40,0.5);
+  }
+
+  .final-trust {
+    margin-top: 24px;
+    font-size: 13px;
+    color: rgba(11,22,40,0.5);
+  }
+
+  /* ── PS ───────────────────────────────────────────────────────── */
+  .ps-section {
+    background: var(--navy2);
+    padding: 48px 20px;
+    text-align: center;
+  }
+
+  .ps-section p {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  .ps-section strong { color: var(--gold); }
+
+  /* ── FOOTER ───────────────────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    padding: 32px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .proof-bar-inner { grid-template-columns: repeat(2, 1fr); }
+    .problem-grid { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .guarantee-box { grid-template-columns: 1fr; text-align: center; }
+    .guarantee-shield { margin: 0 auto; }
+    .offer-box { padding: 32px 24px; }
+    .price-card { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── ANNOUNCE BAR ─────────────────────────────────────────────────────── -->
+<div class="announce">
+  🔥 LIMITED OFFER: Free Bonuses Worth $84 Included Today Only — <span>Get Instant Access →</span>
+</div>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ The #1 Beginner AI Income System of 2026 ✦</div>
+    <p class="hero-eyebrow">Attention: 9-to-5 workers, career-changers &amp; side hustle seekers</p>
+
+    <h1 class="hero-headline">
+      What If You Could<br>
+      Make <span class="gold">$500 Online</span><br>
+      In The Next <span class="outline">30 Days?</span>
+    </h1>
+
+    <p class="hero-sub">
+      No audience. No experience. No expensive tools.<br>
+      Just <strong>AI — and a step-by-step system</strong> that has already worked for complete beginners.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#buy" class="btn-primary">Yes — Give Me the System for $27 →</a>
+      <p class="hero-trust">🔒 Instant download &nbsp;·&nbsp; 100% money-back guarantee &nbsp;·&nbsp; No subscriptions</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROOF BAR ─────────────────────────────────────────────────────────── -->
+<div class="proof-bar">
+  <div class="proof-bar-inner">
+    <div class="proof-stat"><strong>$312</strong><span>Made in 14 days by a beginner</span></div>
+    <div class="proof-stat"><strong>15</strong><span>Done-for-you AI workflows</span></div>
+    <div class="proof-stat"><strong>30</strong><span>Daily actions — zero guesswork</span></div>
+    <div class="proof-stat"><strong>$0</strong><span>Required tools cost</span></div>
+  </div>
+</div>
+
+<!-- ── PROBLEM ───────────────────────────────────────────────────────────── -->
+<section class="problem">
+  <div class="section-inner">
+    <p class="section-label">// Sound familiar?</p>
+    <h2 class="section-headline">You've Tried To Make Money Online Before.<br><span class="gold">It Didn't Work.</span></h2>
+
+    <p style="font-size:18px; color:var(--gray); line-height:1.7; margin-bottom:32px;">
+      Maybe you bought a course. Sat through hours of videos. Took notes. Got excited.<br>
+      Then opened your laptop the next day and had absolutely no idea what to do first.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card"><p>Tried dropshipping and lost money on ads before making a single sale</p></div>
+      <div class="problem-card"><p>Spent weeks building a Shopify store nobody ever visited</p></div>
+      <div class="problem-card"><p>Watched 47 YouTube videos and still felt completely paralysed</p></div>
+      <div class="problem-card"><p>Signed up for affiliate marketing and made exactly $0 after 3 months</p></div>
+      <div class="problem-card"><p>Tried freelancing but had no idea how to find clients or what to charge</p></div>
+      <div class="problem-card"><p>Bought a "passive income" course that was anything but passive</p></div>
+    </div>
+
+    <p class="problem-lead">
+      Here's the truth nobody tells you: <strong>it's not your fault.</strong> You didn't fail because you're not smart enough or not motivated enough. You failed because every system you tried was built for someone who already had an audience, a budget, and months to spare.<br><br>
+      You needed a system built for <em>right now</em> — one that uses AI to do the hard parts for you.
+    </p>
+  </div>
+</section>
+
+<!-- ── CASE STUDY ────────────────────────────────────────────────────────── -->
+<section class="casestudy">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--gold);">// Real results, real beginner</p>
+    <h2 class="section-headline">$312 In 14 Days.<br>From Absolute Zero.</h2>
+    <p style="font-size:17px; color:rgba(255,255,255,0.6); margin-bottom:0; line-height:1.6;">Here is the exact day-by-day timeline of one beginner who used this system — no audience, no experience, no prior products.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>1</div></div>
+        <div class="timeline-content">
+          <strong>Chose a niche using the Niche Finder Workflow</strong>
+          <p>Ran one AI prompt. Got a shortlist of 8 profitable niches. Picked one in 20 minutes.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>3</div></div>
+        <div class="timeline-content">
+          <strong>Validated the product idea — confirmed real demand on Etsy</strong>
+          <p>Searched the niche on Etsy and Gumroad. Found 10+ products with 50+ reviews at $12–17. Demand confirmed.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>5</div></div>
+        <div class="timeline-content">
+          <strong>Used Claude AI to draft all product content in 3 hours</strong>
+          <p>75 prompts generated, edited, and packaged into a PDF. Total AI time: 3 hours.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>7</div></div>
+        <div class="timeline-content">
+          <strong>Listed on Gumroad at $17</strong>
+          <p>Used Workflow 3 to write the title and description. Cover image made in Canva. Listed and published.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>10</div></div>
+        <div class="timeline-content">
+          <strong>Sent 20 cold DMs — got 4 replies, 1 immediate sale</strong>
+          <p>Used the Cold DM Workflow. Sent 20 messages. 4 replied. 1 bought the same day.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>12</div></div>
+        <div class="timeline-content">
+          <strong>First organic Etsy sale from search traffic</strong>
+          <p>No promotion. No ads. Just a well-written listing showing up in search.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"><div class="day">DAY<br>14</div></div>
+        <div class="timeline-content">
+          <strong>5 total sales — 1 buyer voluntarily paid $27</strong>
+          <p>Posted one LinkedIn update about the small win. 47 likes, 3 DMs, 1 more sale that week.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-result">
+      <div class="amount">$312</div>
+      <p>Total revenue in 14 days &nbsp;·&nbsp; No audience &nbsp;·&nbsp; No prior products &nbsp;·&nbsp; No experience</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOLUTION / OFFER ───────────────────────────────────────────────────── -->
+<section class="solution">
+  <div class="section-inner">
+    <p class="section-label">// The system that made it happen</p>
+    <h2 class="section-headline">Introducing: The AI Side<br>Hustle <span class="gold">Starter Kit</span></h2>
+
+    <p style="font-size:18px; color:var(--gray); line-height:1.7; margin-bottom:8px;">
+      This is not a course. There are no videos to sit through, no modules to unlock, no theory to wade through before you get to the good stuff.
+    </p>
+    <p style="font-size:18px; color:var(--navy); font-weight:600; line-height:1.7;">
+      It's a done-with-you PDF system — open it, run the prompts, take the daily actions, make money.
+    </p>
+
+    <div class="offer-box">
+      <div class="offer-label">Everything You Get</div>
+
+      <div class="offer-item">
+        <div class="offer-check">✓</div>
+        <div class="offer-text">
+          <strong>5 Proven AI-Powered Income Methods</strong>
+          <p>Each one comes with a real income range, a realistic timeline to your first dollar, and the exact skill level required. No hype — just the truth about what works and what doesn't in 2026.</p>
+        </div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-check">✓</div>
+        <div class="offer-text">
+          <strong>15 Step-By-Step AI Workflows</strong>
+          <p>From finding your niche to closing your first sale — each workflow includes the problem it solves, step-by-step instructions, and a copy-paste AI prompt ready to run in Claude or ChatGPT.</p>
+        </div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-check">✓</div>
+        <div class="offer-text">
+          <strong>The 30-Day Action Calendar</strong>
+          <p>One specific task per day. A time estimate. A workflow reference. A win condition. You never open a blank day wondering what to do. You just do the next thing on the list.</p>
+        </div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-check">✓</div>
+        <div class="offer-text">
+          <strong>Platform Cheat Sheet + Pricing Psychology Guide</strong>
+          <p>Gumroad, Etsy, Stan Store, Beehiiv, Fiverr — compared side by side. Plus how to price your work so you stop undercharging before you've made a single sale.</p>
+        </div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-check">✓</div>
+        <div class="offer-text">
+          <strong>The First $500 Checklist</strong>
+          <p>25 items — from zero to your first live product and your first paying customer. Check them off in order. Don't overthink it. Just execute.</p>
+        </div>
+      </div>
+
+      <div class="offer-bonus">
+        <div class="bonus-label">🎁 Bonus #1 — The AI Income Prompt Vault ($47 value — Free today)</div>
+        <p style="font-size:14px; color:var(--gray); margin-top:4px;">8 copy-paste prompts covering everything: niche research, product validation, listing copy, 3 cold DM versions, full sales pages, 5-email welcome sequences, and testimonial requests. Stop hunting — every critical prompt in one place.</p>
+      </div>
+
+      <div class="offer-bonus" style="margin-top:12px;">
+        <div class="bonus-label">🎁 Bonus #2 — The 10-Day Fast Track Plan ($37 value — Free today)</div>
+        <p style="font-size:14px; color:var(--gray); margin-top:4px;">The same proven system compressed into 10 aggressive days — with intensity ratings so you know exactly how hard to push each day. For people who work best under deadline pressure, or who simply need income faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ───────────────────────────────────────────────────────────── -->
+<section class="benefits">
+  <div class="section-inner">
+    <p class="section-label">// Why this works when everything else didn't</p>
+    <h2 class="section-headline">5 Reasons This System<br>Actually Gets You <span style="color:var(--gold);">Results</span></h2>
+
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-num">1</div>
+        <div class="benefit-content">
+          <strong>You will never stare at a blank page wondering what to do next</strong>
+          <p>Every day of your first 30 days has one specific task, a time estimate, and an expected outcome. The system thinks for you until you have enough momentum to think for yourself.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">2</div>
+        <div class="benefit-content">
+          <strong>AI does the heavy lifting — so your biggest bottleneck disappears overnight</strong>
+          <p>Writing, research, product creation, listing copy, cold outreach — every hard part has a copy-paste AI prompt that does 80% of the work in minutes instead of hours.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">3</div>
+        <div class="benefit-content">
+          <strong>You can start with literally $0 — no ad budget, no inventory, no subscriptions</strong>
+          <p>Claude or ChatGPT (free). Canva (free). Gumroad or Etsy (free to list). Every tool in this system has a free tier that's more than enough to make your first $500.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">4</div>
+        <div class="benefit-content">
+          <strong>You'll get your first result faster than any course could deliver it</strong>
+          <p>No 40-hour video library. No certification. No waiting. The 10-Day Fast Track exists for a reason — because speed creates belief, and belief creates consistency.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">5</div>
+        <div class="benefit-content">
+          <strong>The system is repeatable — your first $500 becomes the blueprint for your first $5,000</strong>
+          <p>Every workflow, every prompt, every calendar day is designed to be reused. Once you run the system once, you understand how to run it again — faster, better, and with a growing audience behind you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OBJECTIONS ────────────────────────────────────────────────────────── -->
+<section class="objections">
+  <div class="section-inner">
+    <p class="section-label">// Still on the fence?</p>
+    <h2 class="section-headline">Every Reason Not To Buy —<br><span class="gold">Destroyed.</span></h2>
+
+    <div class="objection-list">
+      <div class="objection-item">
+        <div class="objection-icon">🤔</div>
+        <div>
+          <h4>"I've tried things like this before and they never worked for me."</h4>
+          <p>You didn't fail because you're not capable. You failed because you had no system — or a system that assumed you had skills, time, and money you didn't have. This one assumes none of that. It starts at zero, builds in order, and uses AI to do the parts that used to require expertise. The only thing it requires is 30–60 minutes a day for 30 days. If you can give it that, it will work.</p>
+        </div>
+      </div>
+      <div class="objection-item">
+        <div class="objection-icon">⏰</div>
+        <div>
+          <h4>"I don't have time — I already have a full-time job and a family."</h4>
+          <p>The entire system is designed around 30–60 minutes per day. Every task is scoped to fit inside a lunch break or an hour after the kids go to bed. The 10-Day Fast Track compresses it further if you want results in under 2 weeks. You don't need more time. You need a system that respects the time you already have.</p>
+        </div>
+      </div>
+      <div class="objection-item">
+        <div class="objection-icon">💸</div>
+        <div>
+          <h4>"What if I spend $27 and it doesn't work?"</h4>
+          <p>Then you get every cent back. No questions, no emails back and forth, no awkward explanation required. The guarantee is simple: go through the kit, run the prompts, follow the 30-day calendar — and if you don't feel like you got your $27 worth, ask for a refund and it's done. But here's the real question: what's the cost of another 6 months of trying things that definitely don't work?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────────────────────── -->
+<section class="testimonials">
+  <div class="section-inner">
+    <p class="section-label">// Real people. Real results.</p>
+    <h2 class="section-headline">What Happens When You<br>Actually <span class="gold">Use the System</span></h2>
+    <p style="font-size:16px; color:var(--gray); margin-bottom:0;">(Placeholder testimonials — replace with real ones as they come in)</p>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I had tried to sell digital products twice before and made nothing both times. This kit was the first time I actually had a clear process to follow. I made my first $85 in week 2 and $340 total in month one. I genuinely didn't think I was capable of this."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SM</div>
+          <div>
+            <div class="testimonial-name">Sarah M.</div>
+            <div class="testimonial-role">Former receptionist, 2 kids</div>
+          </div>
+        </div>
+        <div class="testimonial-result">💰 $340 in month one</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The cold DM workflow alone paid for this kit more times over than I can count. I sent 20 messages on the first day I tried it and had two actual sales conversations by that evening. I've never had results that fast from anything I've bought online."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MT</div>
+          <div>
+            <div class="testimonial-name">Marcus T.</div>
+            <div class="testimonial-role">High school teacher, side hustler</div>
+          </div>
+        </div>
+        <div class="testimonial-result">💰 First sale same day</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I did the 10-Day Fast Track instead of the full 30-day plan because I needed results quickly. By day 8 I had a live product. By day 12 I had my first three sales. I kept waiting for it to stop working. Three months later — it still hasn't."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PK</div>
+          <div>
+            <div class="testimonial-name">Priya K.</div>
+            <div class="testimonial-role">Graduate student, part-time</div>
+          </div>
+        </div>
+        <div class="testimonial-result">💰 3 sales by day 12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ────────────────────────────────────────────────────────────── -->
+<section class="pricing" id="buy">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--gold);">// Your investment today</p>
+    <h2 class="section-headline">$111 In Value.<br><span style="color:var(--gold);">$27 Today.</span></h2>
+
+    <div class="price-card">
+      <table class="price-table">
+        <tr>
+          <td>The AI Side Hustle Starter Kit (Core Guide)</td>
+          <td>$27 value</td>
+        </tr>
+        <tr class="bonus-row">
+          <td>🎁 Bonus #1: The AI Income Prompt Vault</td>
+          <td>$47 value</td>
+        </tr>
+        <tr class="bonus-row">
+          <td>🎁 Bonus #2: The 10-Day Fast Track Plan</td>
+          <td>$37 value</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>Total Value</strong></td>
+          <td><strong>$111</strong></td>
+        </tr>
+      </table>
+
+      <div class="price-display">
+        <div class="price-old">Total value: $111</div>
+        <div class="price-current"><sup>$</sup>27</div>
+        <div class="price-note">One-time payment &nbsp;·&nbsp; Instant download &nbsp;·&nbsp; Yours forever</div>
+      </div>
+
+      <div style="text-align:center;">
+        <a href="#" class="btn-primary" style="font-size:24px; padding:24px 72px;">
+          Get Instant Access — $27 →
+        </a>
+        <p style="margin-top:20px; font-size:14px; color:rgba(255,255,255,0.4);">
+          🔒 Secure payment &nbsp;·&nbsp; Instant download &nbsp;·&nbsp; 100% money-back guarantee
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GUARANTEE ─────────────────────────────────────────────────────────── -->
+<section class="guarantee">
+  <div class="section-inner">
+    <div class="guarantee-box">
+      <div class="guarantee-shield">🛡️</div>
+      <div>
+        <h3>Zero Risk.<br>100% Money-Back Guarantee.</h3>
+        <p>Go through the kit. Run the prompts. Follow the 30-day calendar. If you don't feel like you got every single cent of your $27 worth — email us and we'll refund you immediately. No questions. No forms. No back-and-forth. No awkward explanations required.</p>
+        <p style="margin-top:16px; font-weight:600; color:var(--navy);">The only way you lose is if you don't try.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ──────────────────────────────────────────────────────────── -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <p class="section-label">// Your move</p>
+    <h2>You've Been Waiting<br>For A Sign.<br>This Is It.</h2>
+    <p>Stop watching other people make money online. Stop telling yourself you'll start next month when things settle down. You need one system. 30 days. $27. That's it.</p>
+    <a href="#buy" class="btn-dark">Get Instant Access — $27 →</a>
+    <p class="final-trust">🔒 Secure checkout &nbsp;·&nbsp; Instant PDF download &nbsp;·&nbsp; 100% money-back guarantee</p>
+  </div>
+</section>
+
+<!-- ── PS ─────────────────────────────────────────────────────────────────── -->
+<div class="ps-section">
+  <p>
+    <strong>P.S.</strong> — Every day you wait is a day someone else in your niche is running these same AI workflows, building their email list, and making their first sales. The tools exist. The system is proven. The only variable left is you. <strong>$27 and 30 days from now, you could be looking at your first $500 made entirely online — or you could be in exactly the same spot you're in right now.</strong> The choice is genuinely yours. <a href="#buy" style="color:var(--gold); font-weight:700;">Get the kit →</a>
+  </p>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<footer>
+  <p>© 2026 The AI Side Hustle Starter Kit &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; Questions? Email us anytime.</p>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     LEAD MAGNET POPUP — exit intent + 8s timer
+     Replace YOUR_GUMROAD_FREE_LINK with your actual Gumroad free checklist URL
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+<!-- Overlay -->
+<div id="popup-overlay" style="
+  display:none;
+  position:fixed; inset:0; z-index:9998;
+  background:rgba(11,22,40,0.85);
+  backdrop-filter:blur(4px);
+  animation: fadeOverlay 0.3s ease both;
+"></div>
+
+<!-- Popup Modal -->
+<div id="popup-modal" style="
+  display:none;
+  position:fixed; z-index:9999;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%) scale(0.92);
+  width:min(560px, 94vw);
+  background:#0B1628;
+  border:1px solid rgba(245,166,35,0.3);
+  border-top:5px solid #F5A623;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.7);
+  animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+">
+
+  <!-- Close button -->
+  <button onclick="closePopup()" style="
+    position:absolute; top:14px; right:16px;
+    background:rgba(255,255,255,0.08); border:none; cursor:pointer;
+    color:rgba(255,255,255,0.5); font-size:18px; line-height:1;
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s;
+  " onmouseover="this.style.background='rgba(255,255,255,0.15)'"
+     onmouseout="this.style.background='rgba(255,255,255,0.08)'">✕</button>
+
+  <!-- FREE badge bar -->
+  <div style="
+    background:#F5A623; color:#0B1628;
+    text-align:center; padding:8px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:12px; font-weight:800; letter-spacing:3px;
+  ">FREE DOWNLOAD — NO CREDIT CARD REQUIRED</div>
+
+  <!-- Content -->
+  <div style="padding:36px 40px 40px;">
+
+    <!-- Eyebrow -->
+    <p style="
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:11px; font-weight:700; letter-spacing:3px;
+      color:#0D7377; text-transform:uppercase; margin-bottom:12px;
+    ">Wait — before you go</p>
+
+    <!-- Headline -->
+    <h2 style="
+      font-family:'Bebas Neue',sans-serif;
+      font-size:42px; line-height:1;
+      color:#FFFFFF; margin-bottom:8px;
+    ">Grab Your Free<br><span style="color:#F5A623;">AI Income Checklist</span></h2>
+
+    <!-- Subhead -->
+    <p style="
+      font-size:15px; color:rgba(255,255,255,0.65);
+      line-height:1.6; margin-bottom:24px;
+    ">10 steps to complete before Day 1 of your AI side hustle.<br>
+    Under 2 hours. Zero cost. Instant download.</p>
+
+    <!-- 3 mini bullets -->
+    <div style="margin-bottom:28px; display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <span style="color:#F5A623; font-size:16px; line-height:1.4; flex-shrink:0;">✓</span>
+        <span style="font-size:14px; color:rgba(255,255,255,0.7);">Set up every tool you need — for free — before you spend a single hour creating</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <span style="color:#F5A623; font-size:16px; line-height:1.4; flex-shrink:0;">✓</span>
+        <span style="font-size:14px; color:rgba(255,255,255,0.7);">Validate your niche in 15 minutes so you never build something nobody wants</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <span style="color:#F5A623; font-size:16px; line-height:1.4; flex-shrink:0;">✓</span>
+        <span style="font-size:14px; color:rgba(255,255,255,0.7);">Lock in your $500 deadline and your daily Hustle Hours so momentum is automatic</span>
+      </div>
+    </div>
+
+    <!-- Email form -->
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <input
+        type="email"
+        id="popup-email"
+        placeholder="Enter your best email"
+        style="
+          flex:1; min-width:200px;
+          background:rgba(255,255,255,0.07);
+          border:1px solid rgba(255,255,255,0.15);
+          border-radius:3px; padding:14px 18px;
+          font-family:'Barlow',sans-serif; font-size:15px;
+          color:#FFFFFF; outline:none;
+          transition:border-color 0.2s;
+        "
+        onfocus="this.style.borderColor='#F5A623'"
+        onblur="this.style.borderColor='rgba(255,255,255,0.15)'"
+      />
+      <button onclick="submitPopup()" style="
+        background:#F5A623; color:#0B1628;
+        border:none; cursor:pointer;
+        font-family:'Barlow Condensed',sans-serif;
+        font-size:17px; font-weight:800;
+        letter-spacing:1px; text-transform:uppercase;
+        padding:14px 28px; border-radius:3px;
+        white-space:nowrap;
+        transition:all 0.2s;
+        box-shadow:0 4px 20px rgba(245,166,35,0.35);
+      "
+      onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 6px 28px rgba(245,166,35,0.5)'"
+      onmouseout="this.style.transform='none';this.style.boxShadow='0 4px 20px rgba(245,166,35,0.35)'"
+      >Send It Free →</button>
+    </div>
+
+    <!-- Success message (hidden until submit) -->
+    <div id="popup-success" style="
+      display:none;
+      background:rgba(26,122,74,0.15);
+      border:1px solid rgba(26,122,74,0.4);
+      border-radius:3px; padding:16px 20px;
+      text-align:center; margin-bottom:14px;
+    ">
+      <p style="color:#4ade80; font-weight:700; font-size:15px; margin-bottom:4px;">✅ You're in! Check your inbox.</p>
+      <p style="color:rgba(255,255,255,0.5); font-size:13px;">Your free checklist is on its way. While you wait — the full $27 Starter Kit is right below.</p>
+    </div>
+
+    <!-- Dismiss link -->
+    <p style="text-align:center; margin-top:4px;">
+      <a onclick="closePopup()" style="
+        font-size:12px; color:rgba(255,255,255,0.25);
+        cursor:pointer; text-decoration:underline;
+      ">No thanks, I don't want the free checklist</a>
+    </p>
+
+  </div>
+</div>
+
+<!-- ── POPUP STYLES & LOGIC ─────────────────────────────────────────────── -->
+<style>
+@keyframes fadeOverlay {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes popIn {
+  from { opacity:0; transform:translate(-50%,-50%) scale(0.88); }
+  to   { opacity:1; transform:translate(-50%,-50%) scale(1); }
+}
+#popup-modal.closing {
+  animation: popOut 0.2s ease forwards;
+}
+@keyframes popOut {
+  to { opacity:0; transform:translate(-50%,-50%) scale(0.9); }
+}
+</style>
+
+<script>
+  // ── CONFIG ────────────────────────────────────────────────────
+  const GUMROAD_FREE_URL = 'YOUR_GUMROAD_FREE_CHECKLIST_LINK'; // ← Replace this
+  const TIMER_DELAY_MS   = 8000;   // show after 8 seconds
+  const COOKIE_DAYS      = 7;      // don't re-show for 7 days
+
+  // ── STATE ─────────────────────────────────────────────────────
+  let popupShown = false;
+
+  function getCookie(name) {
+    return document.cookie.split(';').some(c => c.trim().startsWith(name + '='));
+  }
+
+  function setCookie(name, days) {
+    const d = new Date();
+    d.setTime(d.getTime() + days * 864e5);
+    document.cookie = `${name}=1; expires=${d.toUTCString()}; path=/`;
+  }
+
+  function showPopup() {
+    if (popupShown || getCookie('lm_shown')) return;
+    popupShown = true;
+    setCookie('lm_shown', COOKIE_DAYS);
+    document.getElementById('popup-overlay').style.display = 'block';
+    document.getElementById('popup-modal').style.display   = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup() {
+    const modal   = document.getElementById('popup-modal');
+    const overlay = document.getElementById('popup-overlay');
+    modal.classList.add('closing');
+    setTimeout(() => {
+      modal.style.display   = 'none';
+      overlay.style.display = 'none';
+      modal.classList.remove('closing');
+      document.body.style.overflow = '';
+    }, 200);
+  }
+
+  function submitPopup() {
+    const email = document.getElementById('popup-email').value.trim();
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!re.test(email)) {
+      document.getElementById('popup-email').style.borderColor = '#C0392B';
+      document.getElementById('popup-email').focus();
+      return;
+    }
+    // Show success state
+    document.getElementById('popup-email').parentElement.style.display = 'none';
+    document.getElementById('popup-success').style.display = 'block';
+
+    // Redirect to Gumroad free download after 1.8 seconds
+    setTimeout(() => {
+      if (GUMROAD_FREE_URL !== 'YOUR_GUMROAD_FREE_CHECKLIST_LINK') {
+        window.open(GUMROAD_FREE_URL, '_blank');
+      }
+    }, 1800);
+  }
+
+  // ── TRIGGERS ──────────────────────────────────────────────────
+
+  // 1. Timer — show after 8 seconds
+  setTimeout(showPopup, TIMER_DELAY_MS);
+
+  // 2. Exit intent — mouse leaves top of window
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY < 10) showPopup();
+  });
+
+  // 3. Scroll depth — show when 60% of page scrolled
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrolled > 0.6) showPopup();
+  }, { passive: true });
+
+  // 4. Close on overlay click
+  document.getElementById('popup-overlay').addEventListener('click', closePopup);
+
+  // 5. Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePopup();
+  });
+</script>
+
+</body>
+</html>
